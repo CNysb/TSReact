@@ -3,8 +3,11 @@
 > 目标：**2027-01-03（元旦假期结束）之前**，达到在现有 TypeScript + React 项目里  
 > **能读、能改、能排错、能提交** 的水平。
 >
-> 起点：有其他语言经验，没写过 JS · 每天 3–4 小时 · 目标：工作/入职能用  
+> 起点：有其他语言经验，没写过 JS/TS · 每天 3–4 小时 · 目标：工作/入职能用  
 > 环境：Node 26 / pnpm 10 / React 19 / TypeScript 7 / Vite 8
+>
+> 所有练习、组件和示例都使用 **TypeScript（.ts/.tsx）**，不写纯 JS 文件。  
+> 第 1–2 天讲的是 TypeScript 的运行时行为（对象、数组、Promise），因为类型在运行时会被擦除，底层仍是 JS 的行为。
 
 13 天不能“精通”，但足够把你送到能干活的位置：看得懂项目结构，能补一个带类型的列表/表单/请求，能定位常见错误，能提交可 review 的代码。
 
@@ -53,8 +56,8 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 | Day | 日期 | 主题 | 当天必须产出 |
 | --- | --- | --- | --- |
 | 0 | 12/21 | 准备：跑起来 + 摸底 | 项目可运行、NOTES 基线、第一次 commit |
-| 1 | 12/22 | JS 核心 1：值与函数 | 完成 `practice/day-01.ts` 的 6 个函数，测试全过 |
-| 2 | 12/23 | JS 核心 2：异步与模块 | 一个带 loading/error 的异步取数练习 |
+| 1 | 12/22 | TS 运行时基础 1：值与函数 | 完成 `practice/day-01.ts` 的 6 个函数，测试全过 |
+| 2 | 12/23 | TS 运行时基础 2：异步与模块 | 一个带 loading/error 的异步取数练习 |
 | 3 | 12/24 | TypeScript 核心 | 给任务模型和函数补全类型，`tsc` 0 错误 |
 | 4 | 12/25 | React 核心 | 静态任务列表 + 点击切换完成状态 |
 | 5 | 12/26 | 表单与状态 | 新增/编辑/筛选任务，校验错误可见 |
@@ -69,7 +72,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 
 ### 三个阶段的侧重点
 
-- **Day 0–3：JS/TS 底座。** 不是学完 JS，而是学会 React 天天要用的那部分：对象/数组的不可变更新、函数与闭包、模块、Promise/async、类型收窄。
+- **Day 0–3：TS 运行时与类型底座。** 不是把所有语法学一遍，而是学会 React 天天要用的那部分：对象/数组的不可变更新、函数与闭包、模块、Promise/async、类型收窄。
 - **Day 4–7：React 核心。** 组件、props、state、表单、副作用、请求、路由。每个概念都要落到一个小功能里。
 - **Day 8–13：像工作一样写。** 读现有代码、写测试、做需求、构建部署、验收。重点从“会写”转向“能交付”。
 
@@ -77,7 +80,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 
 ## Day 1 具体做法（12/22）
 
-1. 读 [docs/js-for-react.md](./docs/js-for-react.md) 的“值 vs 引用”“函数与闭包”“数组方法”三节。不要通读整篇。
+1. 读 [docs/ts-runtime-basics.md](./docs/ts-runtime-basics.md) 的“值 vs 引用”“函数与闭包”“数组方法”三节。不要通读整篇。
 2. 打开 [practice/day-01.ts](./practice/day-01.ts)，按注释逐个实现。
 3. 每实现一个就跑一次：
 
@@ -146,7 +149,7 @@ Day 13 用 [docs/work-ready.md](./docs/work-ready.md) 的验收清单自测。�
 | `src/lib/date.ts` | 日期处理的小工具 |
 | `practice/day-01.ts` | Day 1 练习，6 个 TODO |
 | `practice/day-01.test.ts` | Day 1 自动测试 |
-| `docs/js-for-react.md` | JS 速查：值、函数、数组、异步、模块 |
+| `docs/ts-runtime-basics.md` | TS 运行时基础：值、函数、数组、异步、模块 |
 | `docs/ts-for-react.md` | TS 速查：联合类型、收窄、泛型、React 类型 |
 | `docs/react-essentials.md` | React 心智模型、Hooks、常见坑 |
 | `docs/work-ready.md` | 上岗验收清单、真实项目常见问题 |
