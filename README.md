@@ -73,7 +73,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 - **Day 4–7：React 核心。** 组件、props、state、表单、副作用、请求、路由。每个概念都要落到一个小功能里。
 - **Day 8–13：像工作一样写。** 读现有代码、写测试、做需求、构建部署、验收。重点从“会写”转向“能交付”。
 
-> 如果元旦后实际项目是 **Next.js**，第 7 天把 React Router 换成 App Router 入门；如果还要写 **Node 后端**，第 8 天把练习换成 Fastify/Express + TS。把实际技术栈写进 NOTES，我来帮你对焦。
+> 本计划只覆盖前端，暂不安排 Node/后端内容。如果元旦后实际项目是 **Next.js**，第 7 天把 React Router 换成 App Router 入门；否则按当前 Vite SPA 计划走。把实际技术栈写进 NOTES，我来帮你对焦。
 
 ## Day 1 具体做法（12/22）
 
