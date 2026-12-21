@@ -11,6 +11,8 @@
 
 13 天不能“精通”，但足够把你送到能干活的位置：看得懂项目结构，能补一个带类型的列表/表单/请求，能定位常见错误，能提交可 review 的代码。
 
+> 你最担心的是“AI 生成的 TS 代码看不懂”。这已经被纳入计划：每天 10 分钟的反刍练习 + Day 8 专门读代码。方法和检查清单见 [docs/reading-ai-code.md](./docs/reading-ai-code.md)。
+
 ## 先跑起来
 
 依赖已经装好。现在只需要：
@@ -34,7 +36,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 
 - [ ] 打开打卡面板，确认能看到 Day 0 和完整 13 天清单
 - [ ] 跑一次 `pnpm build` 和 `pnpm lint`，确认都通过
-- [ ] 打开 [NOTES.md](./NOTES.md)，完成“基线”部分的 3 个问题
+- [ ] 打开 [NOTES.md](./NOTES.md)，完成“基线”
 - [ ] 在“元旦后真实任务/技术栈”里写下你知道的信息（不知道就写“未知”）
 - [ ] 随便改一行文案，然后 `git add . && git commit -m "docs: day 0 baseline"`，熟悉一次提交
 - [ ] 今晚只做这些，不要急着看视频
@@ -46,7 +48,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 | 20 分钟 | 回看昨天的笔记和错误，不看新内容 |
 | 60 分钟 | 读官方文档当天章节，边读边在编辑器里试 |
 | 90–120 分钟 | 动手完成当天的“必须产出” |
-| 20 分钟 | 写 NOTES：今天学了什么、卡在哪、明天第一件事 |
+| 20 分钟 | 写 NOTES：今天学了什么、卡在哪、明天第一件事；合上解释，用 5 行讲清今天一段代码的数据流 |
 | 10 分钟 | `pnpm typecheck`、`pnpm practice:check`、`pnpm lint`，然后 commit |
 
 **规则：当天没有可运行代码，不算学完。不要连续看 2 小时视频。**
@@ -63,7 +65,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 | 5 | 12/26 | 表单与状态 | 新增/编辑/筛选任务，校验错误可见 |
 | 6 | 12/27 | 副作用与数据请求 | 请求列表，包含 loading/error/空状态 |
 | 7 | 12/28 | 路由与应用结构 | 多页任务应用，详情页可通过 URL 访问 |
-| 8 | 12/29 | 读懂真实项目 | 读一段现有代码，写 1 页数据流笔记 |
+| 8 | 12/29 | 读懂 AI 生成/现有代码 | 读一段现有代码，写 1 页数据流笔记 |
 | 9 | 12/30 | 测试与调试 | 3 个行为测试 + 修复 2 个 bug |
 | 10 | 12/31 | 终项目 1：需求与数据层 | 项目骨架 + 数据层 + 列表页 |
 | 11 | 01/01 | 终项目 2：交互闭环 | CRUD 闭环 + 持久化 |
@@ -103,6 +105,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 5. **每 3 天回看一次**：Day 3、Day 7、Day 10 各留 20 分钟复盘。
 6. **不追全家桶**：先把 React 核心写熟，再按工作需要加路由、状态库、请求库、UI 库。
 7. **所有代码进入 Git**，每天至少一个 commit；提交信息写“做了什么”。
+8. **AI 可以起草，但你不能裸粘贴**：解释不了的代码不进项目；AI 给的代码先跑类型检查、lint、测试。
 
 ## 这 13 天先不学
 
@@ -113,6 +116,17 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 - CSS 框架（Tailwind 等，除非工作明确用）
 
 这些不是不重要，而是**现在学性价比低**。先把能提交日常需求的 80% 打牢。
+
+## 针对你最大的担心：AI 生成的代码
+
+从明天开始，每天固定做一次 10 分钟的反刍：
+
+1. 从当天写的代码里挑一段（自己写的或 AI 生成的都行）。
+2. 合上 AI 的解释，用 5 行写出数据流：输入 → 状态 → 渲染 → 事件 → 副作用。
+3. 标出 1 个不认识的语法，查文档后记到 [NOTES.md](./NOTES.md)。
+4. 改一个地方，观察界面或测试的变化。
+
+看 AI 代码时固定问 6 个问题：输入类型是什么、哪些是 state、什么操作改状态、副作用怎么清理、失败/空/加载怎么显示、哪里用了 `as`/`any`/`useMemo`。完整清单和 Python 对照表在 [docs/reading-ai-code.md](./docs/reading-ai-code.md)。
 
 ## 最终交付（Day 10–12）
 
@@ -125,6 +139,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 - [ ] 详情页：通过 URL 访问（React Router）
 - [ ] 数据持久化：`localStorage` 或模拟 API
 - [ ] 至少 3 个行为测试
+- [ ] 能不看 AI 解释，讲清终项目中 3 段关键代码的数据流
 - [ ] `pnpm build`、`pnpm practice:check`、测试全部通过
 - [ ] 部署到 Vercel / Netlify / GitHub Pages 之一
 - [ ] README 写清：功能、启动方式、技术栈、已知限制、演示地址
@@ -152,6 +167,7 @@ Day 13 用 [docs/work-ready.md](./docs/work-ready.md) 的验收清单自测。�
 | `docs/ts-runtime-basics.md` | TS 运行时基础：值、函数、数组、异步、模块 |
 | `docs/ts-for-react.md` | TS 速查：联合类型、收窄、泛型、React 类型 |
 | `docs/react-essentials.md` | React 心智模型、Hooks、常见坑 |
+| `docs/reading-ai-code.md` | 读懂 AI 生成的 TS/React 代码：Python 对照、阅读顺序、危险信号 |
 | `docs/work-ready.md` | 上岗验收清单、真实项目常见问题 |
 | `NOTES.md` | 你的每日学习日志（每天都要写） |
 | `tsconfig.app.json` | 应用类型配置，已开启 `strict` |

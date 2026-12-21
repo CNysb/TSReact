@@ -81,9 +81,9 @@ export const sprintDays: SprintDay[] = [
     day: 8,
     date: '2026-12-29',
     phase: '实战',
-    title: '读懂真实项目',
-    focus: '入口、数据流、类型边界、API 层、环境变量、Git、常见库地图',
-    deliverable: '阅读并修改一段现有代码，写 1 页数据流笔记',
+    title: '读懂 AI 生成/现有代码',
+    focus: '入口、数据流、类型边界、API 层、AI 代码危险信号、Git、常见库地图',
+    deliverable: '阅读并修改一段 AI 生成或现有代码，写 1 页数据流笔记',
   },
   {
     day: 9,
