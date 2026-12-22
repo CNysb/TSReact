@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "practice:check": "tsc --noEmit -p tsconfig.practice.json",
-    "practice:test": "node --test practice"
+    "practice:test": "node --test practice",
+    "test": "node --test practice"
   },
   "dependencies": {
     "react": "^19.3.1",

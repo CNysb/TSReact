@@ -84,9 +84,9 @@ PR 描述模板：
 - 用户需要在大量任务中快速找到未完成项
 
 ## 怎么验证
-- pnpm typecheck
-- pnpm lint
-- pnpm test
+- npm run typecheck
+- npm run lint
+- npm test
 - 手动验证：空列表、接口失败、切换筛选
 
 ## 风险 / 未做
@@ -154,7 +154,7 @@ test('空标题提交时显示错误', async () => {
 
 ## H. 部署
 
-- Vercel / Netlify：选择项目、构建命令 `pnpm build`、输出目录 `dist`。
+- Vercel / Netlify：选择项目、构建命令 `npm run build`、输出目录 `dist`。
 - 使用客户端路由时，确保配置 SPA rewrite：所有未匹配路径 → `/index.html`。
 - GitHub Pages 是静态托管：项目站点需要设置 `base`，并处理子路径路由；不如前两者省事。
 - 部署后手动检查：首页、直接刷新 `/tasks`、接口失败、移动端宽度。
@@ -179,10 +179,10 @@ test('空标题提交时显示错误', async () => {
 
 ## K. Day 13 最终验收
 
-- [ ] `pnpm install` 后能启动
-- [ ] `pnpm build` 通过
-- [ ] `pnpm typecheck` 通过
-- [ ] `pnpm lint` 通过
+- [ ] `npm install` 后能启动
+- [ ] `npm run build` 通过
+- [ ] `npm run typecheck` 通过
+- [ ] `npm run lint` 通过
 - [ ] 测试通过
 - [ ] 终项目部署成功，刷新子路由不 404
 - [ ] 能做 3 分钟演示：功能 → 数据流 → 状态变化 → 测试

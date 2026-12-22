@@ -15,7 +15,7 @@ const task: Task = { id: 't1', title: 'Fix bug' }
 因此：
 
 - 类型不能阻止接口返回脏数据；外部数据（API、`localStorage`、URL 参数）仍要在运行时检查。
-- 类型错误可能导致 `pnpm build` 失败，但 Vite 开发服务器有时仍能运行。**commit 前必须跑类型检查。**
+- 类型错误可能导致 `npm run build` 失败，但 Vite 开发服务器有时仍能运行。**commit 前必须跑类型检查。**
 - 不要用 `as` 假装数据正确：`JSON.parse(...) as Task` 只是骗过编译器，不会校验。
 
 ## 2. 先让 TS 推断，再补函数边界

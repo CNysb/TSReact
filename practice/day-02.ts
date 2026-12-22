@@ -4,8 +4,8 @@
  * 先实现 loadUser，再实现 loadUsers。
  * 测试使用注入的 fetcher，不会真的访问网络。
  *
- * 运行测试：pnpm practice:test
- * 检查类型：pnpm practice:check
+ * 运行测试：npm run practice:test
+ * 检查类型：npm run practice:check
  */
 
 export type User = {

@@ -4,7 +4,9 @@
 > **能读、能改、能排错、能提交** 的水平。
 >
 > 起点：有其他语言经验，没写过 JS/TS · 每天 3–4 小时 · 目标：工作/入职能用  
-> 环境：Node 26 / pnpm 10 / React 19 / TypeScript 7 / Vite 8
+> 环境：Node 26 / npm 11 / React 19 / TypeScript 7 / Vite 8
+>
+> 包管理器：**npm**（公司使用 npm；pnpm 只在概念对比时提）。
 >
 > 所有练习、组件和示例都使用 **TypeScript（.ts/.tsx）**，不写纯 JS 文件。  
 > 第 1–2 天讲的是 TypeScript 的运行时行为（对象、数组、Promise），因为类型在运行时会被擦除，底层仍是 JS 的行为。
@@ -18,24 +20,24 @@
 依赖已经装好。现在只需要：
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 打开终端显示的地址，会看到这个冲刺的打卡面板。面板会根据系统日期显示“今天”，进度存在浏览器 `localStorage` 里。
 
 ```bash
-pnpm build          # 类型检查 + 生产构建
-pnpm lint           # 代码检查
-pnpm practice:check # 检查 practice/ 下的 TypeScript 类型
-pnpm practice:test  # 跑 practice/ 下的练习测试
+npm run build          # 类型检查 + 生产构建
+npm run lint           # 代码检查
+npm run practice:check # 检查 practice/ 下的 TypeScript 类型
+npm run practice:test  # 跑 practice/ 下的练习测试
 ```
 
-> 初始 `pnpm practice:test` 会失败 6 个，这是**故意的**：它们就是 Day 1 要你实现的函数。
+> 初始 `npm run practice:test` 会失败 6 个，这是**故意的**：它们就是 Day 1 要你实现的函数。
 
 ## 现在：Day 0（今晚，60–90 分钟）
 
 - [ ] 打开打卡面板，确认能看到 Day 0 和完整 13 天清单
-- [ ] 跑一次 `pnpm build` 和 `pnpm lint`，确认都通过
+- [ ] 跑一次 `npm run build` 和 `npm run lint`，确认都通过
 - [ ] 打开 [NOTES.md](./NOTES.md)，完成“基线”
 - [ ] 在“元旦后真实任务/技术栈”里写下你知道的信息（不知道就写“未知”）
 - [ ] 随便改一行文案，然后 `git add . && git commit -m "docs: day 0 baseline"`，熟悉一次提交
@@ -49,7 +51,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 | 60 分钟 | 读官方文档当天章节，边读边在编辑器里试 |
 | 90–120 分钟 | 动手完成当天的“必须产出” |
 | 20 分钟 | 写 NOTES：今天学了什么、卡在哪、明天第一件事；合上解释，用 5 行讲清今天一段代码的数据流 |
-| 10 分钟 | `pnpm typecheck`、`pnpm practice:check`、`pnpm lint`，然后 commit |
+| 10 分钟 | `npm run typecheck`、`npm run practice:check`、`npm run lint`，然后 commit |
 
 **规则：当天没有可运行代码，不算学完。不要连续看 2 小时视频。**
 
@@ -87,10 +89,10 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 3. 每实现一个就跑一次：
 
    ```bash
-   pnpm practice:test
+   npm run practice:test
    ```
 
-4. 6 个测试全过以后，再跑 `pnpm practice:check`，确认没有类型错误。
+4. 6 个测试全过以后，再跑 `npm run practice:check`，确认没有类型错误。
 5. 打开 [src/App.tsx](./src/App.tsx)，找出 3 个你在练习里用过的模式（`filter`、`includes`、展开运算符 `...`），在 NOTES 里各写一句话解释。
 6. 写 NOTES，commit。
 
@@ -103,13 +105,13 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 3. 运行：
 
    ```bash
-   pnpm practice:test
+   npm run practice:test
    ```
 
    预期：Day 1 的 6 个通过，`loadUser` 的 3 个通过，`loadUsers` 的 2 个失败。
 
 4. `loadUser` 通过后，再实现 `loadUsers`。提示：它需要 `Promise.all`。
-5. 全部测试通过后，跑 `pnpm practice:check`，写 NOTES，commit。
+5. 全部测试通过后，跑 `npm run practice:check`，写 NOTES，commit。
 
 Day 2 测试使用注入的 `fetcher`，不会真的访问网络。真正的浏览器请求会在 Day 6 的 React 练习里再做一次。
 
@@ -157,7 +159,7 @@ Day 2 测试使用注入的 `fetcher`，不会真的访问网络。真正的浏�
 - [ ] 数据持久化：`localStorage` 或模拟 API
 - [ ] 至少 3 个行为测试
 - [ ] 能不看 AI 解释，讲清终项目中 3 段关键代码的数据流
-- [ ] `pnpm build`、`pnpm practice:check`、测试全部通过
+- [ ] `npm run build`、`npm run practice:check`、测试全部通过
 - [ ] 部署到 Vercel / Netlify / GitHub Pages 之一
 - [ ] README 写清：功能、启动方式、技术栈、已知限制、演示地址
 

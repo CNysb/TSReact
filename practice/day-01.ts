@@ -4,11 +4,11 @@
  * 规则：
  * 1. 不要修改传入的 tasks 数组，也不要改数组里的 task 对象。
  * 2. 用 filter / map / find / reduce 等数组方法完成。
- * 3. 先跑 pnpm practice:test 看失败信息，再逐个实现。
+ * 3. 先跑 npm run practice:test 看失败信息，再逐个实现。
  * 4. 类型注释先照着用，Day 3 会系统讲 TypeScript。
  *
- * 运行测试：pnpm practice:test
- * 检查类型：pnpm practice:check
+ * 运行测试：npm run practice:test
+ * 检查类型：npm run practice:check
  */
 
 export type Task = {
