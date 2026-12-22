@@ -52,22 +52,17 @@ export const dayOneTasks: Task[] = [
 
 /** 返回所有 open 任务的 title，保持原顺序。 */
 export function getOpenTaskTitles(tasks: Task[]): string[] {
-  void tasks
-  throw new Error('TODO: getOpenTaskTitles')
+  return tasks.filter(t => t.status === "open").map(t => t.title)
 }
 
 /** 返回一个新数组：id 对应的任务 status 变成 done；原数组不能变。 */
 export function markTaskDone(tasks: Task[], id: string): Task[] {
-  void tasks
-  void id
-  throw new Error('TODO: markTaskDone')
+  return tasks.map(t => t.id === id ? { ...t, status: "done" } : t)
 }
 
 /** 按 id 找任务；找不到返回 undefined。 */
 export function getTaskById(tasks: Task[], id: string): Task | undefined {
-  void tasks
-  void id
-  throw new Error('TODO: getTaskById')
+  return tasks.find(t => t.id === id)
 }
 
 /**
@@ -75,15 +70,23 @@ export function getTaskById(tasks: Task[], id: string): Task | undefined {
  * 空字符串返回全部任务。
  */
 export function searchTasks(tasks: Task[], keyword: string): Task[] {
-  void tasks
-  void keyword
-  throw new Error('TODO: searchTasks')
+  const needle = keyword.toLowerCase()
+
+  return tasks.filter(
+    t => t.title.toLowerCase().includes(needle) || t.tags.some(tag => tag.toLowerCase().includes(needle))
+  )
+
 }
 
 /** 统计 open / done 数量，例如 { open: 3, done: 1 }。 */
 export function countByStatus(tasks: Task[]): Record<Task['status'], number> {
-  void tasks
-  throw new Error('TODO: countByStatus')
+  return tasks.reduce(
+    (counts, task) => {
+      counts[task.status] += 1
+      return counts
+    },
+    { open: 0, done: 0 }
+  )
 }
 
 /**
@@ -91,6 +94,13 @@ export function countByStatus(tasks: Task[]): Record<Task['status'], number> {
  * 原数组顺序不能变。
  */
 export function sortByPriority(tasks: Task[]): Task[] {
-  void tasks
-  throw new Error('TODO: sortByPriority')
+  const rank: Record<Task['priority'], number> = {
+    high: 3,
+    medium: 2,
+    low: 1,
+  }
+
+  return tasks.toSorted(
+    (a, b) => rank[b.priority] - rank[a.priority]
+  )
 }
