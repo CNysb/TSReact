@@ -28,9 +28,11 @@ export async function loadUser(
   id: number,
   fetcher: Fetcher = fetch,
 ): Promise<User> {
-  void id
-  void fetcher
-  throw new Error('TODO: loadUser')
+  const response = await fetcher(`https://jsonplaceholder.typicode.com/users/${id}`)
+
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+  return (await response.json()) as User
 }
 
 /**
@@ -41,7 +43,5 @@ export async function loadUsers(
   ids: number[],
   fetcher: Fetcher = fetch,
 ): Promise<User[]> {
-  void ids
-  void fetcher
-  throw new Error('TODO: loadUsers')
+  return Promise.all(ids.map(id => loadUser(id, fetcher)))
 }
