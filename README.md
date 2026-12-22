@@ -59,7 +59,7 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 | --- | --- | --- | --- |
 | 0 | 12/21 | 准备：跑起来 + 摸底 | 项目可运行、NOTES 基线、第一次 commit |
 | 1 | 12/22 | TS 运行时基础 1：值与函数 | 完成 `practice/day-01.ts` 的 6 个函数，测试全过 |
-| 2 | 12/23 | TS 运行时基础 2：异步与模块 | 一个带 loading/error 的异步取数练习 |
+| 2 | 12/23 | TS 运行时基础 2：异步与模块 | 完成 `practice/day-02.ts` 的 `loadUser` / `loadUsers`，测试全过 |
 | 3 | 12/24 | TypeScript 核心 | 给任务模型和函数补全类型，`tsc` 0 错误 |
 | 4 | 12/25 | React 核心 | 静态任务列表 + 点击切换完成状态 |
 | 5 | 12/26 | 表单与状态 | 新增/编辑/筛选任务，校验错误可见 |
@@ -95,6 +95,23 @@ pnpm practice:test  # 跑 practice/ 下的练习测试
 6. 写 NOTES，commit。
 
 卡住超过 20 分钟时，不要继续盯着：把**报错、你的思路、最小复现代码**发给我。卡住是正常的，但不要让一个 bug 吃掉一晚上。
+
+## Day 2 具体做法（12/23）
+
+1. 读 [docs/ts-runtime-basics.md](./docs/ts-runtime-basics.md) 的“6. 模块：import / export”和“7. Promise、async / await”两节。
+2. 打开 [practice/day-02.ts](./practice/day-02.ts)，**先只实现 `loadUser`**。
+3. 运行：
+
+   ```bash
+   pnpm practice:test
+   ```
+
+   预期：Day 1 的 6 个通过，`loadUser` 的 3 个通过，`loadUsers` 的 2 个失败。
+
+4. `loadUser` 通过后，再实现 `loadUsers`。提示：它需要 `Promise.all`。
+5. 全部测试通过后，跑 `pnpm practice:check`，写 NOTES，commit。
+
+Day 2 测试使用注入的 `fetcher`，不会真的访问网络。真正的浏览器请求会在 Day 6 的 React 练习里再做一次。
 
 ## 学习原则
 
@@ -164,6 +181,8 @@ Day 13 用 [docs/work-ready.md](./docs/work-ready.md) 的验收清单自测。�
 | `src/lib/date.ts` | 日期处理的小工具 |
 | `practice/day-01.ts` | Day 1 练习，6 个 TODO |
 | `practice/day-01.test.ts` | Day 1 自动测试 |
+| `practice/day-02.ts` | Day 2 异步练习：`loadUser` / `loadUsers` |
+| `practice/day-02.test.ts` | Day 2 自动测试，使用 mock fetcher |
 | `docs/ts-runtime-basics.md` | TS 运行时基础：值、函数、数组、异步、模块 |
 | `docs/ts-for-react.md` | TS 速查：联合类型、收窄、泛型、React 类型 |
 | `docs/react-essentials.md` | React 心智模型、Hooks、常见坑 |

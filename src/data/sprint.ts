@@ -35,7 +35,7 @@ export const sprintDays: SprintDay[] = [
     phase: '基础',
     title: 'TS 运行时基础 2：异步与模块',
     focus: 'import/export、Promise、async/await、fetch、错误处理',
-    deliverable: '写一个带 loading/error 的异步取数练习，并在浏览器里运行',
+    deliverable: '完成 practice/day-02.ts 的 loadUser / loadUsers，测试通过',
   },
   {
     day: 3,
