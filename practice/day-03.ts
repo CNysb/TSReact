@@ -10,35 +10,35 @@
 
 import { randomUUID } from 'node:crypto'
 
-// TODO: 只允许 open 和 done
-export type TaskStatus = any
+export type TaskStatus = "done" | "open"
 
-// TODO: 只允许 low、medium、high
-export type TaskPriority = any
+export type TaskPriority = "low" | "medium" | "high"
 
-// TODO: 任务模型
-// 字段：
-// id: string
-// title: string
-// status: TaskStatus
-// priority: TaskPriority
-// tags: string[]
-// assignee?: string
-export type Task = any
+export type Task = {
+  id: string,
+  title: string,
+  status: TaskStatus,
+  priority: TaskPriority,
+  tags: string[],
+  assignee?: string
+}
 
-// TODO: 新建任务时的数据，不应该包含 id
-// 提示：Omit
-export type TaskDraft = any
+export type TaskDraft = Omit<Task, "id">
 
-// TODO: 更新任务时允许只传部分字段
-// 允许修改 title、status、priority、assignee 中的任意一个
-// 提示：Partial + Pick
-export type TaskPatch = any
+export type TaskPatch = Partial<Pick<Task, "title" | "status" | "priority" | "assignee">>
 
 // TODO: 区分成功和失败的结果
 // success: { status: 'success'; task: Task }
 // error:   { status: 'error'; message: string }
-export type TaskResult = any
+export type TaskSuccess = {
+  status: "success",
+  task: Task
+}
+export type TaskFail = {
+  status: "error",
+  message: string
+}
+export type TaskResult = TaskSuccess | TaskFail
 
 export function createTask(draft: TaskDraft): Task {
   return {

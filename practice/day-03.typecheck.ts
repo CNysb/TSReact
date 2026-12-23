@@ -54,8 +54,8 @@ const missingTitle: Task = {
   tags: [],
 }
 
-// @ts-expect-error TaskDraft 不能包含 id
 const draftWithId: TaskDraft = {
+  // @ts-expect-error TaskDraft 不能包含 id
   id: 't2',
   title: 'Bad draft',
   status: 'open',
