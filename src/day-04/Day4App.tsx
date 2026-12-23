@@ -16,6 +16,7 @@ import { useState } from 'react'
 import { initialTasks } from './data'
 import type { Task } from './data'
 import { TaskList } from './taskList';
+import { TaskClear } from './taskClear';
 
 
 export function Day4App() {
@@ -26,6 +27,11 @@ export function Day4App() {
       current.map(task => task.id === id ? { ...task, status: task.status === 'open' ? 'done' : 'open' } : task,)
     )
   }
+
+  function clearTasks() {
+    setTasks([])
+  }
+
 
   return (
     <main className="day4">
@@ -39,6 +45,7 @@ export function Day4App() {
 
       <section className="day4-panel">
         <TaskList tasks={tasks} onToggle={toggleTask} />
+        <TaskClear onClear={clearTasks} />
       </section>
     </main>
   )
