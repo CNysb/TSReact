@@ -51,7 +51,7 @@ export const sprintDays: SprintDay[] = [
     phase: 'React',
     title: 'React 核心',
     focus: 'JSX、组件、props、children、事件、useState、列表与条件渲染',
-    deliverable: '静态任务列表 + 点击切换完成状态',
+    deliverable: '完成 src/day-04/Day4App.tsx 的任务列表 + 切换状态',
   },
   {
     day: 5,

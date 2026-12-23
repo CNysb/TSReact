@@ -63,7 +63,7 @@ npm run practice:test  # 跑 practice/ 下的练习测试
 | 1 | 12/22 | TS 运行时基础 1：值与函数 | 完成 `practice/day-01.ts` 的 6 个函数，测试全过 |
 | 2 | 12/23 | TS 运行时基础 2：异步与模块 | 完成 `practice/day-02.ts` 的 `loadUser` / `loadUsers`，测试全过 |
 | 3 | 12/24 | TypeScript 核心 | 完成 `practice/day-03.ts` 的类型，`npm run practice:check` 通过 |
-| 4 | 12/25 | React 核心 | 静态任务列表 + 点击切换完成状态 |
+| 4 | 12/25 | React 核心 | 完成 `src/day-04/Day4App.tsx` 的任务列表 + 切换状态，页面可交互 |
 | 5 | 12/26 | 表单与状态 | 新增/编辑/筛选任务，校验错误可见 |
 | 6 | 12/27 | 副作用与数据请求 | 请求列表，包含 loading/error/空状态 |
 | 7 | 12/28 | 路由与应用结构 | 多页任务应用，详情页可通过 URL 访问 |
@@ -138,7 +138,23 @@ Day 2 测试使用注入的 `fetcher`，不会真的访问网络。真正的浏�
 4. 类型检查通过后，跑 `npm run practice:test`，确认 Day 1/2 的 11 个测试仍然通过。
 5. 写 NOTES，commit。
 
-> 你比计划提前了一天，所以 1 月 3 日会多出一天缓冲。
+> 你比计划提前，所以 1 月 3 日会多出缓冲。
+
+## Day 4 具体做法（12/23，提前）
+
+Day 4 用的是独立页面，不会影响打卡面板。先打开：
+
+<http://127.0.0.1:5173/day4.html>
+
+1. 阅读 [src/day-04/Day4App.tsx](./src/day-04/Day4App.tsx) 的 TODO 注释。
+2. 数据在 [src/day-04/data.ts](./src/day-04/data.ts)，样式在 [src/day-04/day-04.css](./src/day-04/day-04.css)。
+3. 用 `useState<Task[]>(initialTasks)` 管理任务列表。
+4. 实现 `toggleTask(id)`：用 `map` 返回新数组，匹配的任务用 `{ ...task, status: ... }` 创建新对象。
+5. 拆出 `TaskList` 和 `TaskCard` 两个组件，通过 props 传数据。
+6. 列表用 `.map` 渲染，`key={task.id}`；空列表显示空状态。
+7. 在浏览器里验证：点击 checkbox 能切换完成状态，且没有直接在原 task 上改 `status`。
+
+参考：[src/App.tsx](./src/App.tsx) 里的 `useState`、`map` 和列表渲染。
 
 ## 学习原则
 
@@ -212,6 +228,10 @@ Day 13 用 [docs/work-ready.md](./docs/work-ready.md) 的验收清单自测。�
 | `practice/day-02.test.ts` | Day 2 自动测试，使用 mock fetcher |
 | `practice/day-03.ts` | Day 3 类型练习：6 个 `any` 待替换 |
 | `practice/day-03.typecheck.ts` | Day 3 类型检查测试，不执行，只参与 `tsc` |
+| `day4.html` | Day 4 独立 React 练习页面 |
+| `src/day-04-main.tsx` | Day 4 页面入口 |
+| `src/day-04/Day4App.tsx` | Day 4 组件练习，TODO 在这里 |
+| `src/day-04/data.ts` | Day 4 的任务类型和初始数据 |
 | `docs/ts-runtime-basics.md` | TS 运行时基础：值、函数、数组、异步、模块 |
 | `docs/ts-for-react.md` | TS 速查：联合类型、收窄、泛型、React 类型 |
 | `docs/react-essentials.md` | React 心智模型、Hooks、常见坑 |
