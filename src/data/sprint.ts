@@ -43,7 +43,7 @@ export const sprintDays: SprintDay[] = [
     phase: '基础',
     title: 'TypeScript 核心',
     focus: '基础类型、interface/type、联合类型、收窄、泛型、工具类型',
-    deliverable: '给任务数据模型和函数补全类型，tsc 0 错误',
+    deliverable: '完成 practice/day-03.ts 的类型，npm run practice:check 通过',
   },
   {
     day: 4,

@@ -62,7 +62,7 @@ npm run practice:test  # 跑 practice/ 下的练习测试
 | 0 | 12/21 | 准备：跑起来 + 摸底 | 项目可运行、NOTES 基线、第一次 commit |
 | 1 | 12/22 | TS 运行时基础 1：值与函数 | 完成 `practice/day-01.ts` 的 6 个函数，测试全过 |
 | 2 | 12/23 | TS 运行时基础 2：异步与模块 | 完成 `practice/day-02.ts` 的 `loadUser` / `loadUsers`，测试全过 |
-| 3 | 12/24 | TypeScript 核心 | 给任务模型和函数补全类型，`tsc` 0 错误 |
+| 3 | 12/24 | TypeScript 核心 | 完成 `practice/day-03.ts` 的类型，`npm run practice:check` 通过 |
 | 4 | 12/25 | React 核心 | 静态任务列表 + 点击切换完成状态 |
 | 5 | 12/26 | 表单与状态 | 新增/编辑/筛选任务，校验错误可见 |
 | 6 | 12/27 | 副作用与数据请求 | 请求列表，包含 loading/error/空状态 |
@@ -114,6 +114,31 @@ npm run practice:test  # 跑 practice/ 下的练习测试
 5. 全部测试通过后，跑 `npm run practice:check`，写 NOTES，commit。
 
 Day 2 测试使用注入的 `fetcher`，不会真的访问网络。真正的浏览器请求会在 Day 6 的 React 练习里再做一次。
+
+## Day 3 具体做法（12/23，提前一天）
+
+1. 读 [docs/ts-for-react.md](./docs/ts-for-react.md) 的第 3–7 节：联合类型、收窄、`type`/`interface`、泛型、工具类型。
+2. 打开 [practice/day-03.ts](./practice/day-03.ts)，把 6 个 `any` 换成真实类型：
+   - `TaskStatus`
+   - `TaskPriority`
+   - `Task`
+   - `TaskDraft`
+   - `TaskPatch`
+   - `TaskResult`
+3. 运行：
+
+   ```bash
+   npm run practice:check
+   ```
+
+   它会同时检查 [practice/day-03.typecheck.ts](./practice/day-03.typecheck.ts)。
+
+   这个文件里的 `@ts-expect-error` 表示“下一行必须报错”。如果你的类型写得太宽（例如还是 `any`），这些指令会变成“未使用”，tsc 也会报错。
+
+4. 类型检查通过后，跑 `npm run practice:test`，确认 Day 1/2 的 11 个测试仍然通过。
+5. 写 NOTES，commit。
+
+> 你比计划提前了一天，所以 1 月 3 日会多出一天缓冲。
 
 ## 学习原则
 
@@ -185,6 +210,8 @@ Day 13 用 [docs/work-ready.md](./docs/work-ready.md) 的验收清单自测。�
 | `practice/day-01.test.ts` | Day 1 自动测试 |
 | `practice/day-02.ts` | Day 2 异步练习：`loadUser` / `loadUsers` |
 | `practice/day-02.test.ts` | Day 2 自动测试，使用 mock fetcher |
+| `practice/day-03.ts` | Day 3 类型练习：6 个 `any` 待替换 |
+| `practice/day-03.typecheck.ts` | Day 3 类型检查测试，不执行，只参与 `tsc` |
 | `docs/ts-runtime-basics.md` | TS 运行时基础：值、函数、数组、异步、模块 |
 | `docs/ts-for-react.md` | TS 速查：联合类型、收窄、泛型、React 类型 |
 | `docs/react-essentials.md` | React 心智模型、Hooks、常见坑 |
