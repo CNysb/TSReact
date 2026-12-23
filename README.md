@@ -219,7 +219,8 @@ Day 13 用 [docs/work-ready.md](./docs/work-ready.md) 的验收清单自测。�
 | `docs/work-ready.md` | 上岗验收清单、真实项目常见问题 |
 | `NOTES.md` | 你的每日学习日志（每天都要写） |
 | `tsconfig.app.json` | 应用类型配置，已开启 `strict` |
-| `tsconfig.practice.json` | 练习类型配置 |
+| `tsconfig.practice.json` | 练习类型配置的基础文件 |
+| `practice/tsconfig.json` | 练习目录的类型配置，被 tsc 和 Neovim LSP 使用 |
 
 ---
 

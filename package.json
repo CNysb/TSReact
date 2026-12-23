@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "preview": "vite preview",
-    "practice:check": "tsc --noEmit -p tsconfig.practice.json",
+    "practice:check": "tsc --noEmit -p practice/tsconfig.json",
     "practice:test": "node --test practice",
     "test": "node --test practice"
   },
