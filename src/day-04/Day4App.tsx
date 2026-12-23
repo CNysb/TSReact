@@ -12,7 +12,21 @@
  * 数据在 ./data.ts，样式在 ./day-04.css。
  */
 
+import { useState } from 'react'
+import { initialTasks } from './data'
+import type { Task } from './data'
+import { TaskList } from './taskList';
+
+
 export function Day4App() {
+  const [tasks, setTasks] = useState<Task[]>(initialTasks)
+
+  function toggleTask(id: string) {
+    setTasks((current) =>
+      current.map(task => task.id === id ? { ...task, status: task.status === 'open' ? 'done' : 'open' } : task,)
+    )
+  }
+
   return (
     <main className="day4">
       <header className="day4-header">
@@ -24,7 +38,7 @@ export function Day4App() {
       </header>
 
       <section className="day4-panel">
-        <p className="day4-todo">TODO：在这里实现任务列表。</p>
+        <TaskList tasks={tasks} onToggle={toggleTask} />
       </section>
     </main>
   )
