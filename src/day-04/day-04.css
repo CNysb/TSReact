@@ -112,3 +112,24 @@
   color: var(--muted);
   text-align: center;
 }
+
+.task-filters {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.task-filter {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.task-filter.active {
+  border-color: var(--text);
+  color: var(--surface);
+  background: var(--text);
+}

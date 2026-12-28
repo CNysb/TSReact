@@ -14,13 +14,24 @@
 
 import { useState } from 'react'
 import { initialTasks } from './data'
-import type { Task } from './data'
+import type { Task, TaskPriority } from './data'
 import { TaskList } from './taskList';
 import { TaskClear } from './taskClear';
+import { TaskForm } from './taskForm';
 
+
+type Filter = 'all' | 'open' | 'done'
+
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: 'all', label: '全部' },
+  { value: 'open', label: '未完成' },
+  { value: 'done', label: '已完成' },
+]
 
 export function Day4App() {
   const [tasks, setTasks] = useState<Task[]>(initialTasks)
+  const [filter, setFilter] = useState<Filter>('all')
+  const visibleTasks = filter === 'all' ? tasks : tasks.filter(task => task.status === filter)
 
   function toggleTask(id: string) {
     setTasks((current) =>
@@ -30,6 +41,19 @@ export function Day4App() {
 
   function clearTasks() {
     setTasks([])
+  }
+
+  function addTask(title: string, priority: TaskPriority) {
+    setTasks(current => [
+      {
+        id: crypto.randomUUID(),
+        title,
+        status: 'open',
+        priority,
+        tags: []
+      },
+      ...current,
+    ])
   }
 
 
@@ -44,7 +68,15 @@ export function Day4App() {
       </header>
 
       <section className="day4-panel">
-        <TaskList tasks={tasks} onToggle={toggleTask} />
+        <TaskForm onCreate={addTask} />
+        <div className="task-filters">
+          {
+            FILTERS.map(item => (
+              <button key={item.value} type="button" className={filter === item.value ? 'task-filter active' : 'task-filter'} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>
+            ))
+          }
+        </div>
+        <TaskList tasks={visibleTasks} onToggle={toggleTask} />
         <TaskClear onClear={clearTasks} />
       </section>
     </main>
