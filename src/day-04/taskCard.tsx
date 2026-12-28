@@ -1,4 +1,5 @@
 import type { Task } from "./data";
+import { Link } from "react-router";
 
 type TaskCardProps = {
   task: Task
@@ -17,7 +18,9 @@ export function TaskCard({ task, onToggle }: TaskCardProps) {
       />
 
       <div className="task-body">
-        <p className="task-title">{task.title}</p>
+        <p className="task-title">
+          <Link to={`/tasks/${task.id}`}>{task.title}</Link>
+        </p>
         <p className="task-meta">
           <span>{task.priority}</span>
           <span>{task.status}</span>

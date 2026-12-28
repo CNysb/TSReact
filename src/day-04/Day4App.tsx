@@ -12,12 +12,15 @@
  * 数据在 ./data.ts，样式在 ./day-04.css。
  */
 
+import { Route } from 'react-router'
 import { useState, useEffect } from 'react'
 import { initialTasks } from './data'
 import type { Task, TaskPriority } from './data'
 import { TaskList } from './taskList';
 import { TaskClear } from './taskClear';
 import { TaskForm } from './taskForm';
+import { Routes } from 'react-router';
+import { TaskDetail } from './taskDetail';
 
 
 type Filter = 'all' | 'open' | 'done'
@@ -95,19 +98,27 @@ export function Day4App() {
           用组件、props、state 和列表渲染，把一个可交互的任务列表做出来。
         </p>
       </header>
+      <Routes>
 
-      <section className="day4-panel">
-        <TaskForm onCreate={addTask} />
-        <div className="task-filters">
-          {
-            FILTERS.map(item => (
-              <button key={item.value} type="button" className={filter === item.value ? 'task-filter active' : 'task-filter'} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>
-            ))
-          }
-        </div>
-        <TaskList tasks={visibleTasks} onToggle={toggleTask} />
-        <TaskClear onClear={clearTasks} />
-      </section>
+        <Route path="/" element={
+          <section className="day4-panel">
+            <TaskForm onCreate={addTask} />
+            <div className="task-filters">
+              {
+                FILTERS.map(item => (
+                  <button key={item.value} type="button" className={filter === item.value ? 'task-filter active' : 'task-filter'} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>
+                ))
+              }
+            </div>
+            <TaskList tasks={visibleTasks} onToggle={toggleTask} />
+            <TaskClear onClear={clearTasks} />
+          </section>
+        } />
+        <Route path="/tasks/:id" element={<TaskDetail tasks={tasks} />} />
+
+        <Route path="*" element={<p className="task-empty">页面不存在</p>} />
+      </Routes>
+
     </main>
   )
 }
