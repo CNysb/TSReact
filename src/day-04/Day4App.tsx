@@ -12,7 +12,7 @@
  * 数据在 ./data.ts，样式在 ./day-04.css。
  */
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { initialTasks } from './data'
 import type { Task, TaskPriority } from './data'
 import { TaskList } from './taskList';
@@ -28,10 +28,39 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'done', label: '已完成' },
 ]
 
+const STORAGE_KEY = 'task-board-tasks-v1'
+
+function loadTasks(): Task[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) {
+      return initialTasks
+    }
+
+    const parsed: unknown = JSON.parse(raw)
+
+    if (!Array.isArray(parsed)) {
+      return initialTasks
+    }
+
+    return parsed as Task[]
+
+  } catch {
+    return initialTasks
+  }
+
+}
+
+
 export function Day4App() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks)
+  const [tasks, setTasks] = useState<Task[]>(loadTasks)
   const [filter, setFilter] = useState<Filter>('all')
   const visibleTasks = filter === 'all' ? tasks : tasks.filter(task => task.status === filter)
+
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  }, [tasks])
 
   function toggleTask(id: string) {
     setTasks((current) =>
