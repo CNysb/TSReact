@@ -1,8 +1,18 @@
 import { Link, useParams } from "react-router";
-import type { Task } from "./data";
+import type { Task, TaskPriority } from "./data";
+import { TaskEditForm } from "./taskEditForm";
 
 
-export function TaskDetail({ tasks }: { tasks: Task[] }) {
+type TaskDetailProps = {
+  tasks: Task[],
+  onUpdate: (
+    id: string,
+    title: string,
+    priority: TaskPriority
+  ) => void
+}
+
+export function TaskDetail({ tasks, onUpdate }: TaskDetailProps) {
   const { id } = useParams()
   const task = tasks.find(item => item.id === id)
 
@@ -23,6 +33,8 @@ export function TaskDetail({ tasks }: { tasks: Task[] }) {
       <p>优先级: {task.priority}</p>
       {task.assignee && <p>负责人: {task.assignee}</p>}
       <p>标签: {task.tags.join('~') || '无'}</p>
+
+      <TaskEditForm key={task.id} task={task} onSave={onUpdate}></TaskEditForm>
     </section>
   )
 }

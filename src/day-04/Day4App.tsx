@@ -93,6 +93,10 @@ export function Day4App() {
     ])
   }
 
+  function updateTask(id: string, title: string, priority: TaskPriority) {
+    setTasks(current => current.map(task => task.id === id ? { ...task, title, priority } : task))
+  }
+
 
   return (
     <main className="day4">
@@ -119,7 +123,7 @@ export function Day4App() {
             <TaskClear onClear={clearTasks} />
           </section>
         } />
-        <Route path="/tasks/:id" element={<TaskDetail tasks={tasks} />} />
+        <Route path="/tasks/:id" element={<TaskDetail tasks={tasks} onUpdate={updateTask} />} />
 
         <Route path="*" element={<p className="task-empty">页面不存在</p>} />
       </Routes>
