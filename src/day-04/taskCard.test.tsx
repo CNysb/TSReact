@@ -16,11 +16,11 @@ const task: Task = {
 }
 
 
-function renderCard(task: Task, onToggle: (id: string) => void) {
+function renderCard(task: Task, onToggle: (id: string) => void, onDelete: (id: string) => void) {
   render(
     <MemoryRouter>
       <ul>
-        <TaskCard task={task} onToggle={onToggle} />
+        <TaskCard task={task} onToggle={onToggle} onDelete={onDelete} />
       </ul>
     </MemoryRouter>
   )
@@ -31,7 +31,7 @@ test('点击checkbox调用onToggle', async () => {
   const user = userEvent.setup()
   const onToggle = vi.fn()
 
-  renderCard(task, onToggle)
+  renderCard(task, onToggle, vi.fn())
 
   await user.click(screen.getByRole('checkbox'))
   expect(onToggle).toHaveBeenCalledWith('t1')
@@ -39,7 +39,21 @@ test('点击checkbox调用onToggle', async () => {
 })
 
 test('完成状态应用done class', () => {
-  renderCard({ ...task, status: 'done' }, vi.fn())
+  renderCard({ ...task, status: 'done' }, vi.fn(), vi.fn())
 
   expect(screen.getByRole('listitem')).toHaveClass('task-card', 'done')
+})
+
+test('点击删除调用onDelete', async () => {
+  const user = userEvent.setup()
+  const onDelete = vi.fn()
+
+  renderCard(task, vi.fn(), onDelete)
+
+  await user.click(
+    screen.getByRole('button', { name: '删除' })
+  )
+
+  expect(onDelete).toHaveBeenCalledWith('t1')
+
 })

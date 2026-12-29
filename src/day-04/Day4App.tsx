@@ -55,6 +55,7 @@ function loadTasks(): Task[] {
 }
 
 
+
 export function Day4App() {
   const [tasks, setTasks] = useState<Task[]>(loadTasks)
   const [filter, setFilter] = useState<Filter>('all')
@@ -69,6 +70,10 @@ export function Day4App() {
     setTasks((current) =>
       current.map(task => task.id === id ? { ...task, status: task.status === 'open' ? 'done' : 'open' } : task,)
     )
+  }
+
+  function deleteTask(id: string) {
+    setTasks(current => current.filter(task => task.id !== id))
   }
 
   function clearTasks() {
@@ -110,7 +115,7 @@ export function Day4App() {
                 ))
               }
             </div>
-            <TaskList tasks={visibleTasks} onToggle={toggleTask} />
+            <TaskList tasks={visibleTasks} onToggle={toggleTask} onDelete={deleteTask} />
             <TaskClear onClear={clearTasks} />
           </section>
         } />

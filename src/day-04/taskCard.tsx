@@ -1,14 +1,16 @@
 import type { Task } from "./data";
 import { Link } from "react-router";
+import { TaskDelete } from "./taskDelete";
 
 type TaskCardProps = {
   task: Task
   onToggle: (id: string) => void
+  onDelete: (id: string) => void
 }
 
 
 
-export function TaskCard({ task, onToggle }: TaskCardProps) {
+export function TaskCard({ task, onToggle, onDelete }: TaskCardProps) {
   return (
     <li className={`task-card${task.status === 'done' ? ' done' : ''}`}>
       <input
@@ -25,6 +27,7 @@ export function TaskCard({ task, onToggle }: TaskCardProps) {
           <span>{task.priority}</span>
           <span>{task.status}</span>
         </p>
+        <TaskDelete onDelete={() => onDelete(task.id)} />
       </div>
     </li>
   )
