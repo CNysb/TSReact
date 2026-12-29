@@ -149,7 +149,7 @@ function App() {
               </>
             ) : (
               <p className="today-focus">
-                今天不在冲刺日期内。先打开 README.md 看从哪里开始。
+                今天不在冲刺日期内。先打开 docs/learning-plan.md 看从哪里开始。
               </p>
             )}
           </div>
@@ -237,7 +237,7 @@ function App() {
 
           <div className="plan-footer">
             <p>
-              完整安排、参考资料和验收标准都在 README.md。每日记录写到
+              完整安排、参考资料和验收标准都在 docs/learning-plan.md。每日记录写到
               NOTES.md。
             </p>
             <button type="button" className="reset" onClick={resetProgress}>
